@@ -127,6 +127,7 @@ public enum ErrorType {
             "delimiting_signal_empty_block", "Delimiting signals must protect a non-empty block", ErrorCause.USER),
     BALUnprotectedZones("unprotected_zones", "BAL signals always protect zones", ErrorCause.USER),
     BAPRUnprotectedZones("unprotected_zones", "BAPR signals always protect zones", ErrorCause.USER),
+    CZD1UnprotectedZones("unprotected_zones", "CZ_D1 main signals always protect zones", ErrorCause.USER),
     UnexpectedReservationStatus("unexpected_reservation_status", "unexpected reservation status", ErrorCause.USER),
     IncompatibleZoneRequirements("incompatible_zone_requirements", "incompatible zone requirements", ErrorCause.USER),
     ActionLockRequired("action_lock_required", "action lock required", ErrorCause.USER),

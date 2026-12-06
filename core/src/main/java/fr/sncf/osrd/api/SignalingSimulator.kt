@@ -4,6 +4,7 @@ import fr.sncf.osrd.signaling.SignalingSimulator
 import fr.sncf.osrd.signaling.SignalingSystemDriver
 import fr.sncf.osrd.signaling.bal.*
 import fr.sncf.osrd.signaling.bapr.*
+import fr.sncf.osrd.signaling.cz_d1.*
 import fr.sncf.osrd.signaling.etcs_level2.*
 import fr.sncf.osrd.signaling.impl.SigSystemManagerImpl
 import fr.sncf.osrd.signaling.impl.SignalingSimulatorImpl
@@ -11,7 +12,14 @@ import fr.sncf.osrd.signaling.tvm300.*
 import fr.sncf.osrd.signaling.tvm430.*
 
 val signalingSystemCost =
-    mapOf(BAPR to 0.50, BAL to 0.40, TVM300 to 0.30, TVM430 to 0.20, ETCS_LEVEL2 to 0.10)
+    mapOf(
+        BAPR to 0.50,
+        CZ_D1 to 0.45,
+        BAL to 0.40,
+        TVM300 to 0.30,
+        TVM430 to 0.20,
+        ETCS_LEVEL2 to 0.10,
+    )
 
 fun addSignalingSystem(sigSystemManager: SigSystemManagerImpl, sigSystem: SignalingSystemDriver) {
     assert(signalingSystemCost.containsKey(sigSystem)) {
@@ -31,6 +39,7 @@ fun makeSignalingSimulator(): SignalingSimulator {
     addSignalingSystem(sigSystemManager, TVM300)
     addSignalingSystem(sigSystemManager, TVM430)
     addSignalingSystem(sigSystemManager, ETCS_LEVEL2)
+    addSignalingSystem(sigSystemManager, CZ_D1)
 
     sigSystemManager.addSignalDriver(BALtoBAL)
     sigSystemManager.addSignalDriver(BALtoBAPR)
@@ -57,6 +66,7 @@ fun makeSignalingSimulator(): SignalingSimulator {
     sigSystemManager.addSignalDriver(ETCS_LEVEL2toTVM300)
     sigSystemManager.addSignalDriver(ETCS_LEVEL2toTVM430)
     sigSystemManager.addSignalDriver(ETCS_LEVEL2toETCS_LEVEL2)
+    sigSystemManager.addSignalDriver(CZ_D1toCZ_D1)
 
     return SignalingSimulatorImpl(sigSystemManager)
 }
